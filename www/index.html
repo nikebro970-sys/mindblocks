@@ -9,10 +9,10 @@ body{display:flex;align-items:center;justify-content:center}
 canvas{display:block;touch-action:none;-webkit-user-select:none;user-select:none}
 </style></head><body><canvas id="c"></canvas>
 <script>
-const W=480,N=8,CELL=50,BX=40;let H=780,BY=130,TY=650,TP=0,OY=0,TR=17,PH=0;
+const W=480,N=8,CELL=50,BX=40;let H=780,BY=130,TY=650,TP=0,OY=0,TR=17,PH=0,LW=-1,LH=-1;
 const cv=document.getElementById('c'),g=cv.getContext('2d');
 let sc=1;
-function fit(){const d=window.devicePixelRatio||1,iw=innerWidth,ih=innerHeight;let w,h;
+function fit(){const d=window.devicePixelRatio||1,iw=innerWidth||document.documentElement.clientWidth,ih=innerHeight||document.documentElement.clientHeight;let w,h;if(!iw||!ih){LW=-1;return}LW=innerWidth;LH=innerHeight;
 if(ih*W>iw*780){w=iw;h=ih}else{w=Math.min(iw,ih*W/780);h=w*780/W}
 H=h/w*W;const E=Math.max(0,H-780);BY=130+E*.3;TY=650+E*.75;TP=E>0?Math.min(E*.12,34):0;OY=E/2;
 if(E>0){try{const ev=document.createElement('div');ev.style.cssText='position:fixed;top:0;left:0;height:env(safe-area-inset-top,0px);visibility:hidden';document.body.appendChild(ev);const st=ev.offsetHeight;ev.remove();TP=Math.max(TP,st*W/w)}catch(_){}}
@@ -234,13 +234,12 @@ const b=S.banner;if(b){const a=now-b.t;if(a>=2.4){S.banner=null;return}if(a<.35)
 const gr=eo(a/.35),fd=a<1.8?0:(a-1.8)/.6,y=300+(BY-130)-20*(1-gr);g.globalAlpha=1-fd;rc(0,y-70,W,140,'#000',.5);tx(b.a,W/2+2,y-18,20+14*gr,'#000');tx(b.a,W/2,y-20,20+14*gr,'#ffe14d');tx(b.b,W/2,y+30,20,TH[T].ac);g.globalAlpha=1}}
 function drawTr(){const t=now-S.tr.t;for(let r=0;r<TR;r++)for(let c=0;c<TC;c++){const d=(r+c)*D;let p=t<PH?(t-d)/GR:t<PH+HO?1:1-(t-PH-HO-d)/GR;if(p<=0)continue;const ix=S.tr.cells[r][c],x=c*48,y=r*48;
 if(p>=1)tile(S.tr.th,ix,x,y,48);else{const s=48*eo(p),b=AVG[S.tr.th][ix];rc(x+24-s/2,y+24-s/2,s,s,dk(b,.35));if(s>6)rc(x+26-s/2,y+26-s/2,s-4,s-4,b)}}}
-function frame(ts){now=ts/1000;recalc();const dt=Math.min(.05,now-(last||now));last=now;
+function frame(ts){try{frame0(ts)}catch(e){}requestAnimationFrame(frame)}
+function frame0(ts){if(innerWidth!==LW||innerHeight!==LH)fit();now=ts/1000;recalc();const dt=Math.min(.05,now-(last||now));last=now;
 if(S.tr){const t=now-S.tr.t;if(!S.tr.sw&&t>=PH+HO/2){S.tr.sw=1;swap()}if(t>=PH*2+HO)S.tr=null}
 S.disp=Math.abs(S.disp-S.score)>.5?S.disp+(S.score-S.disp)*.2+(S.score>S.disp?.3:-.3):S.score;
 g.setTransform(sc,0,0,sc,0,0);g.imageSmoothingEnabled=false;btns=[];SLD=[];
 if(S.mode=='menu')drawMenu(dt);else drawGame(dt);
-if(S.banner||S.rain.length)drawFx(dt);if(S.tr){drawTr();btns=[]}
-requestAnimationFrame(frame)}
+if(S.banner||S.rain.length)drawFx(dt);if(S.tr){drawTr();btns=[]}}
 reset();requestAnimationFrame(frame);
 </script></body></html>
-
