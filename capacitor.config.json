@@ -1,0 +1,9 @@
+{
+  "appId": "com.mindblocks.game",
+  "appName": "Mindblocks",
+  "webDir": "www",
+  "backgroundColor": "#0c1230",
+  "android": {
+    "allowMixedContent": false
+  }
+}
